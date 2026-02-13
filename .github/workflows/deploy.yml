@@ -1,0 +1,70 @@
+name: Deploy to AWS Lightsail
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  AWS_REGION: us-east-1
+  LIGHTSAIL_SERVICE_NAME: iaa-service
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+      
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ env.AWS_REGION }}
+        
+    - name: Build Docker image
+      run: |
+        docker build -t iaa:${{ github.sha }} .
+        
+    - name: Deploy to Lightsail
+      run: |
+        # Push image to Lightsail
+        aws lightsail push-container-image \
+          --service-name ${{ env.LIGHTSAIL_SERVICE_NAME }} \
+          --label iaa-container \
+          --image iaa:${{ github.sha }}
+          
+        # Create deployment
+        cat > deployment.json << EOF
+        {
+          "containers": {
+            "iaa-container": {
+              "image": ":${{ env.LIGHTSAIL_SERVICE_NAME }}.iaa-container.${{ github.run_number }}",
+              "ports": {
+                "8000": "HTTP"
+              },
+              "environment": {
+                "PYTHONPATH": "/app/src"
+              }
+            }
+          },
+          "publicEndpoint": {
+            "containerName": "iaa-container",
+            "containerPort": 8000,
+            "healthCheck": {
+              "healthyThreshold": 2,
+              "unhealthyThreshold": 2,
+              "timeoutSeconds": 5,
+              "intervalSeconds": 30,
+              "path": "/",
+              "successCodes": "200-499"
+            }
+          }
+        }
+        EOF
+        
+        aws lightsail create-container-service-deployment \
+          --service-name ${{ env.LIGHTSAIL_SERVICE_NAME }} \
+          --cli-input-json file://deployment.json

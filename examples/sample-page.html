@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Test Page</title>
+</head>
+<body>
+    <h1>Accessibility Test Page</h1>
+    
+    <!-- Missing alt text - CRITICAL -->
+    <img src="logo.png">
+    
+    <!-- Form without label - CRITICAL -->
+    <form>
+        <input type="text" placeholder="Enter name">
+        <button type="submit">Submit</button>
+    </form>
+    
+    <!-- Good example with proper accessibility -->
+    <img src="hero.jpg" alt="Team collaborating on a project">
+    
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email">
+    
+    <!-- Link with good text -->
+    <a href="/about">Learn more about our services</a>
+</body>
+</html>

@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Report - examples/sample-page.html</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.6; color: #333; background: #f5f5f5; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; margin-bottom: 10px; }
+        .meta { color: #7f8c8d; margin-bottom: 30px; }
+        .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .summary-card { padding: 20px; border-radius: 6px; text-align: center; }
+        .summary-card h3 { font-size: 32px; margin-bottom: 5px; }
+        .summary-card p { color: #7f8c8d; font-size: 14px; }
+        .critical-card { background: #fee; border-left: 4px solid #e74c3c; }
+        .serious-card { background: #fff3e0; border-left: 4px solid #f39c12; }
+        .moderate-card { background: #fff9e6; border-left: 4px solid #f1c40f; }
+        .minor-card { background: #e8f5e9; border-left: 4px solid #27ae60; }
+        .issue { background: #fafafa; border-left: 4px solid #3498db; padding: 20px; margin-bottom: 20px; border-radius: 4px; }
+        .issue.critical { border-left-color: #e74c3c; }
+        .issue.serious { border-left-color: #f39c12; }
+        .issue.moderate { border-left-color: #f1c40f; }
+        .issue.minor { border-left-color: #27ae60; }
+        .issue-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px; }
+        .issue-title { font-size: 18px; font-weight: 600; color: #2c3e50; }
+        .severity-badge { padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+        .severity-critical { background: #e74c3c; color: white; }
+        .severity-serious { background: #f39c12; color: white; }
+        .severity-moderate { background: #f1c40f; color: #333; }
+        .severity-minor { background: #27ae60; color: white; }
+        .issue-description { margin-bottom: 10px; color: #555; }
+        .code-block { background: #2c3e50; color: #ecf0f1; padding: 15px; border-radius: 4px; overflow-x: auto; margin: 10px 0; font-family: 'Courier New', monospace; font-size: 14px; }
+        .ai-section { background: #e8f4f8; padding: 15px; border-radius: 4px; margin-top: 10px; }
+        .ai-section h4 { color: #2980b9; margin-bottom: 8px; font-size: 14px; }
+        .wcag-ref { color: #3498db; text-decoration: none; font-size: 14px; }
+        .wcag-ref:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Accessibility Test Report</h1>
+        <div class="meta">
+            <p><strong>Target:</strong> examples/sample-page.html</p>
+            <p><strong>Tested:</strong> 2026-02-12 19:02:20</p>
+            <p><strong>Duration:</strong> 11.44s</p>
+        </div>
+        
+        <div class="summary">
+            <div class="summary-card critical-card">
+                <h3>1</h3>
+                <p>Critical</p>
+            </div>
+            <div class="summary-card serious-card">
+                <h3>0</h3>
+                <p>Serious</p>
+            </div>
+            <div class="summary-card moderate-card">
+                <h3>8</h3>
+                <p>Moderate</p>
+            </div>
+            <div class="summary-card minor-card">
+                <h3>0</h3>
+                <p>Minor</p>
+            </div>
+        </div>
+        
+        <h2 style="margin-bottom: 20px;">Issues Found (9)</h2>
+        
+        
+        <div class="issue critical">
+            <div class="issue-header">
+                <div class="issue-title">Images must have alternate text</div>
+                <span class="severity-badge severity-critical">critical</span>
+            </div>
+            
+            <p class="issue-description"><strong>Rule:</strong> image-alt</p>
+            
+            
+            <p><a href="https://dequeuniversity.com/rules/axe/4.8/image-alt?application=axeAPI" class="wcag-ref" target="_blank">WCAG Reference →</a></p>
+            
+            
+            
+            <div class="code-block"><img src="logo.png"></div>
+            
+            
+            
+            <div class="ai-section">
+                <h4>🤖 AI Explanation</h4>
+                <p>Images without alternative text are invisible to screen readers. Users who are blind or have low vision cannot understand the content or purpose of the image.</p>
+                
+                <p style="margin-top: 8px;"><strong>Impact:</strong> Critical - Screen reader users will miss important visual information</p>
+                
+            </div>
+            
+            
+            
+            <div class="ai-section" style="background: #e8f5e9;">
+                <h4>✨ Suggested Fix</h4>
+                <div class="code-block"><img alt="Descriptive text here" src="logo.png"></div>
+            </div>
+            
+            
+            
+            <p style="margin-top: 10px; color: #555;"><strong>Recommendation:</strong> Ensures <img> elements have alternate text or a role of none or presentation</p>
+            
+        </div>
+        
+        <div class="issue moderate">
+            <div class="issue-header">
+                <div class="issue-title">Document should have one main landmark</div>
+                <span class="severity-badge severity-moderate">moderate</span>
+            </div>
+            
+            <p class="issue-description"><strong>Rule:</strong> landmark-one-main</p>
+            
+            
+            <p><a href="https://dequeuniversity.com/rules/axe/4.8/landmark-one-main?application=axeAPI" class="wcag-ref" target="_blank">WCAG Reference →</a></p>
+            
+            
+            
+            <div class="code-block"><html lang="en"></div>
+            
+            
+            
+            <div class="ai-section">
+                <h4>🤖 AI Explanation</h4>
+                <p>Document should have one main landmark. This violates accessibility standards and may prevent users with disabilities from accessing content.</p>
+                
+                <p style="margin-top: 8px;"><strong>Impact:</strong> This issue affects users who rely on assistive technologies</p>
+                
+            </div>
+            
+            
+            
+            <div class="ai-section" style="background: #e8f5e9;">
+                <h4>✨ Suggested Fix</h4>
+                <div class="code-block"><html lang="en"></div>
+            </div>
+            
+            
+            
+            <p style="margin-top: 10px; color: #555;"><strong>Recommendation:</strong> Ensures the document has a main landmark</p>
+            
+        </div>
+        
+        <div class="issue moderate">
+            <div class="issue-header">
+                <div class="issue-title">All page content should be contained by landmarks</div>
+                <span class="severity-badge severity-moderate">moderate</span>
+            </div>
+            
+            <p class="issue-description"><strong>Rule:</strong> region</p>
+            
+            
+            <p><a href="https://dequeuniversity.com/rules/axe/4.8/region?application=axeAPI" class="wcag-ref" target="_blank">WCAG Reference →</a></p>
+            
+            
+            
+            <div class="code-block"><h1>Accessibility Test Page</h1></div>
+            
+            
+            
+            <div class="ai-section">
+                <h4>🤖 AI Explanation</h4>
+                <p>All page content should be contained by landmarks. This violates accessibility standards and may prevent users with disabilities from accessing content.</p>
+                
+                <p style="margin-top: 8px;"><strong>Impact:</strong> This issue affects users who rely on assistive technologies</p>
+                
+            </div>
+            
+            
+            
+            <div class="ai-section" style="background: #e8f5e9;">
+                <h4>✨ Suggested Fix</h4>
+                <div class="code-block"><h1>Accessibility Test Page</h1></div>
+            </div>
+            
+            
+            
+            <p style="margin-top: 10px; color: #555;"><strong>Recommendation:</strong> Ensures all page content is contained by landmarks</p>
+            
+        </div>
+        
+        <div class="issue moderate">
+            <div class="issue-header">
+                <div class="issue-title">All page content should be contained by landmarks</div>
+                <span class="severity-badge severity-moderate">moderate</span>
+            </div>
+            
+            <p class="issue-description"><strong>Rule:</strong> region</p>
+            
+            
+            <p><a href="https://dequeuniversity.com/rules/axe/4.8/region?application=axeAPI" class="wcag-ref" target="_blank">WCAG Reference →</a></p>
+            
+            
+            
+            <div class="code-block"><img src="logo.png"></div>
+            
+            
+            
+            <div class="ai-section">
+                <h4>🤖 AI Explanation</h4>
+                <p>All page content should be contained by landmarks. This violates accessibility standards and may prevent users with disabilities from accessing content.</p>
+                
+                <p style="margin-top: 8px;"><strong>Impact:</strong> This issue affects users who rely on assistive technologies</p>
+                
+            </div>
+            
+            
+            
+            <div class="ai-section" style="background: #e8f5e9;">
+                <h4>✨ Suggested Fix</h4>
+                <div class="code-block"><img src="logo.png"></div>
+            </div>
+            
+            
+            
+            <p style="margin-top: 10px; color: #555;"><strong>Recommendation:</strong> Ensures all page content is contained by landmarks</p>
+            
+        </div>
+        
+        <div class="issue moderate">
+            <div class="issue-header">
+                <div class="issue-title">All page content should be contained by landmarks</div>
+                <span class="severity-badge severity-moderate">moderate</span>
+            </div>
+            
+            <p class="issue-description"><strong>Rule:</strong> region</p>
+            
+            
+            <p><a href="https://dequeuniversity.com/rules/axe/4.8/region?application=axeAPI" class="wcag-ref" target="_blank">WCAG Reference →</a></p>
+            
+            
+            
+            <div class="code-block"><input type="text" placeholder="Enter name"></div>
+            
+            
+            
+            <div class="ai-section">
+                <h4>🤖 AI Explanation</h4>
+                <p>All page content should be contained by landmarks. This violates accessibility standards and may prevent users with disabilities from accessing content.</p>
+                
+                <p style="margin-top: 8px;"><strong>Impact:</strong> This issue affects users who rely on assistive technologies</p>
+                
+            </div>
+            
+            
+            
+            <div class="ai-section" style="background: #e8f5e9;">
+                <h4>✨ Suggested Fix</h4>
+                <div class="code-block"><input type="text" placeholder="Enter name"></div>
+            </div>
+            
+            
+            
+            <p style="margin-top: 10px; color: #555;"><strong>Recommendation:</strong> Ensures all page content is contained by landmarks</p>
+            
+        </div>
+        
+        <div class="issue moderate">
+            <div class="issue-header">
+                <div class="issue-title">All page content should be contained by landmarks</div>
+                <span class="severity-badge severity-moderate">moderate</span>
+            </div>
+            
+            <p class="issue-description"><strong>Rule:</strong> region</p>
+            
+            
+            <p><a href="https://dequeuniversity.com/rules/axe/4.8/region?application=axeAPI" class="wcag-ref" target="_blank">WCAG Reference →</a></p>
+            
+            
+            
+            <div class="code-block"><img src="hero.jpg" alt="Team collaborating on a project"></div>
+            
+            
+            
+            <div class="ai-section">
+                <h4>🤖 AI Explanation</h4>
+                <p>All page content should be contained by landmarks. This violates accessibility standards and may prevent users with disabilities from accessing content.</p>
+                
+                <p style="margin-top: 8px;"><strong>Impact:</strong> This issue affects users who rely on assistive technologies</p>
+                
+            </div>
+            
+            
+            
+            <div class="ai-section" style="background: #e8f5e9;">
+                <h4>✨ Suggested Fix</h4>
+                <div class="code-block"><img src="hero.jpg" alt="Team collaborating on a project"></div>
+            </div>
+            
+            
+            
+            <p style="margin-top: 10px; color: #555;"><strong>Recommendation:</strong> Ensures all page content is contained by landmarks</p>
+            
+        </div>
+        
+        <div class="issue moderate">
+            <div class="issue-header">
+                <div class="issue-title">All page content should be contained by landmarks</div>
+                <span class="severity-badge severity-moderate">moderate</span>
+            </div>
+            
+            <p class="issue-description"><strong>Rule:</strong> region</p>
+            
+            
+            <p><a href="https://dequeuniversity.com/rules/axe/4.8/region?application=axeAPI" class="wcag-ref" target="_blank">WCAG Reference →</a></p>
+            
+            
+            
+            <div class="code-block"><label for="email">Email:</label></div>
+            
+            
+            
+            <div class="ai-section">
+                <h4>🤖 AI Explanation</h4>
+                <p>All page content should be contained by landmarks. This violates accessibility standards and may prevent users with disabilities from accessing content.</p>
+                
+                <p style="margin-top: 8px;"><strong>Impact:</strong> This issue affects users who rely on assistive technologies</p>
+                
+            </div>
+            
+            
+            
+            <div class="ai-section" style="background: #e8f5e9;">
+                <h4>✨ Suggested Fix</h4>
+                <div class="code-block"><label for="email">Email:</label></div>
+            </div>
+            
+            
+            
+            <p style="margin-top: 10px; color: #555;"><strong>Recommendation:</strong> Ensures all page content is contained by landmarks</p>
+            
+        </div>
+        
+        <div class="issue moderate">
+            <div class="issue-header">
+                <div class="issue-title">All page content should be contained by landmarks</div>
+                <span class="severity-badge severity-moderate">moderate</span>
+            </div>
+            
+            <p class="issue-description"><strong>Rule:</strong> region</p>
+            
+            
+            <p><a href="https://dequeuniversity.com/rules/axe/4.8/region?application=axeAPI" class="wcag-ref" target="_blank">WCAG Reference →</a></p>
+            
+            
+            
+            <div class="code-block"><input type="email" id="email" name="email"></div>
+            
+            
+            
+            <div class="ai-section">
+                <h4>🤖 AI Explanation</h4>
+                <p>All page content should be contained by landmarks. This violates accessibility standards and may prevent users with disabilities from accessing content.</p>
+                
+                <p style="margin-top: 8px;"><strong>Impact:</strong> This issue affects users who rely on assistive technologies</p>
+                
+            </div>
+            
+            
+            
+            <div class="ai-section" style="background: #e8f5e9;">
+                <h4>✨ Suggested Fix</h4>
+                <div class="code-block"><input type="email" id="email" name="email"></div>
+            </div>
+            
+            
+            
+            <p style="margin-top: 10px; color: #555;"><strong>Recommendation:</strong> Ensures all page content is contained by landmarks</p>
+            
+        </div>
+        
+        <div class="issue moderate">
+            <div class="issue-header">
+                <div class="issue-title">All page content should be contained by landmarks</div>
+                <span class="severity-badge severity-moderate">moderate</span>
+            </div>
+            
+            <p class="issue-description"><strong>Rule:</strong> region</p>
+            
+            
+            <p><a href="https://dequeuniversity.com/rules/axe/4.8/region?application=axeAPI" class="wcag-ref" target="_blank">WCAG Reference →</a></p>
+            
+            
+            
+            <div class="code-block"><a href="/about">Learn more about our services</a></div>
+            
+            
+            
+            <div class="ai-section">
+                <h4>🤖 AI Explanation</h4>
+                <p>All page content should be contained by landmarks. This violates accessibility standards and may prevent users with disabilities from accessing content.</p>
+                
+                <p style="margin-top: 8px;"><strong>Impact:</strong> This issue affects users who rely on assistive technologies</p>
+                
+            </div>
+            
+            
+            
+            <div class="ai-section" style="background: #e8f5e9;">
+                <h4>✨ Suggested Fix</h4>
+                <div class="code-block"><a href="/about">Learn more about our services</a></div>
+            </div>
+            
+            
+            
+            <p style="margin-top: 10px; color: #555;"><strong>Recommendation:</strong> Ensures all page content is contained by landmarks</p>
+            
+        </div>
+        
+    </div>
+</body>
+</html>
